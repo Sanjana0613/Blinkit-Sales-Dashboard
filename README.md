@@ -1,8 +1,10 @@
 # Blinkit Sales Analysis & Performance Dashboard
 
-An interactive Power BI dashboard for exploring how grocery sales vary by product category, outlet location, outlet size, and store type. As a final-year engineering student interested in business intelligence, I built this dashboard for my Microsoft Elevate capstone to practice turning retail data into a report that makes comparisons easy.
+An interactive Power BI dashboard for exploring how grocery sales vary by product category, outlet location, outlet size, and store type. I built this dashboard for my Microsoft Elevate capstone to practice turning retail data into a report that makes comparisons easy.
 
-![Power BI dashboard showing sales KPIs, outlet and product filters, and charts for sales by outlet location, size, store type, and product category](assets/blinkit-dashboard.png)
+## Open the Power BI report
+
+[Download the Power BI file (.pbix)](https://github.com/Sanjana0613/blinkit-sales-dashboard/raw/refs/heads/main/Blinkit-Sales-Analysis.pbix) and open it in Power BI Desktop. Use the outlet location, outlet size, and item type slicers to explore how the dashboard changes.
 
 ## What I built
 
