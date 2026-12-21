@@ -4,7 +4,7 @@ An interactive Power BI dashboard for exploring how grocery sales vary by produc
 
 ## Open the Power BI report
 
-[Download the Power BI file (.pbix)](https://github.com/Sanjana0613/blinkit-sales-dashboard/raw/refs/heads/main/Blinkit-Sales-Analysis.pbix) and open it in Power BI Desktop. Use the outlet location, outlet size, and item type slicers to explore how the dashboard changes.
+[Download the Power BI file (.pbix)](https://github.com/Sanjana0613/Blinkit-Sales-Dashboard/raw/refs/heads/main/Blinkit-Sales-Analysis.pbix) and open it in Power BI Desktop. Use the outlet location, outlet size, and item type slicers to explore how the dashboard changes.
 
 ## What I built
 
