@@ -6,16 +6,14 @@ An interactive Power BI dashboard for exploring how grocery sales vary by produc
 
 ```text
 Blinkit-Sales-Dashboard/
-├── Data/              # Source dataset info (Kaggle Blinkit Grocery Dataset)
+├── Data/              # Source dataset (Kaggle Blinkit Grocery Dataset)
 ├── PowerBI File/      # Interactive Power BI report (.pbix)
-├── Report/            # Exported PDF report of the dashboard
 └── README.md
 ```
 
 ## Open the Power BI report
 
-- **Quick preview (no download needed):** [View the Dashboard Report (PDF)](https://github.com/Sanjana0613/Blinkit-Sales-Dashboard/blob/main/Report/Blinkit-Sales-Dashboard.pdf)
-- **Interactive file:** [Download the Power BI file (.pbix)](https://github.com/Sanjana0613/Blinkit-Sales-Dashboard/raw/refs/heads/main/PowerBI%20File/Blinkit-Sales-Analysis.pbix) and open it in Power BI Desktop. Use the outlet location, outlet size, and item type slicers to explore how the dashboard changes.
+[Download the Power BI file (.pbix)](https://github.com/Sanjana0613/Blinkit-Sales-Dashboard/raw/refs/heads/main/PowerBI%20File/Blinkit-Sales-Analysis.pbix) and open it in Power BI Desktop. Use the outlet location, outlet size, and item type slicers to explore how the dashboard changes.
 
 ## What I built
 
@@ -38,4 +36,4 @@ Blinkit-Sales-Dashboard/
 
 ## Dataset
 
-The project uses the [Blinkit Grocery Dataset on Kaggle](https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset). The figures above describe that dataset, and the exported PDF shows the full dataset before any slicers are applied.
+The project uses the [Blinkit Grocery Dataset on Kaggle](https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset). The figures above describe that dataset.
