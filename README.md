@@ -2,9 +2,19 @@
 
 An interactive Power BI dashboard for exploring how grocery sales vary by product category, outlet location, outlet size, and store type. I built this dashboard for my Microsoft Elevate capstone to practice turning retail data into a report that makes comparisons easy.
 
+## Repository Structure
+
+```text
+Blinkit-Sales-Dashboard/
+├── Data/              # Source dataset (Kaggle Blinkit Grocery Dataset)
+├── PowerBI File/      # Interactive Power BI report (.pbix)
+├── Report/            # Exported PDF report and dashboard screenshots
+└── README.md
+```
+
 ## Open the Power BI report
 
-[Download the Power BI file (.pbix)](https://github.com/Sanjana0613/Blinkit-Sales-Dashboard/raw/refs/heads/main/Blinkit-Sales-Analysis.pbix) and open it in Power BI Desktop. Use the outlet location, outlet size, and item type slicers to explore how the dashboard changes.
+[Download the Power BI file (.pbix)](https://github.com/Sanjana0613/Blinkit-Sales-Dashboard/raw/refs/heads/main/PowerBI%20File/Blinkit-Sales-Analysis.pbix) and open it in Power BI Desktop. Use the outlet location, outlet size, and item type slicers to explore how the dashboard changes.
 
 ## What I built
 
@@ -27,4 +37,4 @@ An interactive Power BI dashboard for exploring how grocery sales vary by produc
 
 ## Dataset
 
-The project uses the [Blinkit Grocery Dataset on Kaggle](https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset). The figures above describe that dataset. The screenshot shows the full dataset before any slicers are applied.
+The project uses the [Blinkit Grocery Dataset on Kaggle](https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset). The figures above describe that dataset. Add screenshots or a PDF export of the full dashboard to the `Report/` folder so viewers can preview it right on GitHub.
