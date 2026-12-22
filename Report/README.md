@@ -1,5 +1,5 @@
 # Report
 
-This folder is for the exported dashboard report (PDF) and screenshots of the Power BI dashboard.
+This folder contains the exported Power BI dashboard report:
 
-> Export the report from Power BI Desktop (**File -> Export -> Export to PDF**) or save full-page PNG screenshots here so recruiters can preview the dashboard without downloading the `.pbix` file.
+- **[Blinkit-Sales-Dashboard.pdf](./Blinkit-Sales-Dashboard.pdf)** — Full-page PDF export of the dashboard showing KPIs, slicers, and charts across the complete dataset.
