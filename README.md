@@ -2,6 +2,13 @@
 
 An interactive Power BI dashboard for exploring how grocery sales vary by product category, outlet location, outlet size, and store type. I built this dashboard for my Microsoft Elevate capstone to practice turning retail data into a report that makes comparisons easy.
 
+## Interactive web dashboard
+
+[Open the live Blinkit dashboard](https://sanjana0613.github.io/Blinkit-Sales-Dashboard/) to explore sales by outlet location, size, and item type in your browser.
+
+The web version calculates KPIs directly from the source workbook. Its overall average rating is 3.97. The original Power BI report shows 3.92.
+
+
 ## Repository Structure
 
 ```text

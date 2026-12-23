@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore Blinkit grocery sales by outlet and product category in Sanjana Maity's interactive dashboard.">
+<title>Blinkit Sales Analysis &amp; Performance Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topline"><span class="brand"><span aria-hidden="true"></span>Blinkit sales</span><a href="https://github.com/Sanjana0613/Blinkit-Sales-Dashboard">Power BI project ↗</a></div>
+    <h1>Blinkit Sales Analysis &amp;<br class="wide"> Performance Dashboard</h1>
+    <p>Explore grocery sales across products and outlets.</p>
+  </div>
+</header>
+<main class="wrap layout">
+  <aside class="panel filters" aria-label="Dashboard filters">
+    <div class="filter-heading"><h2>Filters</h2><button type="button" id="reset" disabled>Reset</button></div>
+    <label for="location">Outlet location</label><select id="location"><option value="">All locations</option></select>
+    <label for="size">Outlet size</label><select id="size"><option value="">All sizes</option></select>
+    <label for="category">Item type</label><select id="category"><option value="">All item types</option></select>
+    <p id="selection" role="status">Loading data…</p>
+  </aside>
+  <section class="results" aria-label="Sales results">
+    <div class="kpis" aria-live="polite">
+      <div><span>Total sales</span><strong id="total">—</strong></div>
+      <div><span>Average sales</span><strong id="average">—</strong></div>
+      <div><span>Total items</span><strong id="count">—</strong></div>
+      <div><span>Average rating</span><strong id="rating">—</strong></div>
+    </div>
+    <div id="charts" class="charts" hidden>
+      <section class="panel chart"><h2>Sales by outlet location</h2><ul id="locationChart" class="bars green"></ul></section>
+      <section class="panel chart"><h2>Sales by outlet size</h2><ul id="sizeChart" class="bars gold"></ul></section>
+      <section class="panel chart full"><h2>Sales by store type</h2><ul id="storeChart" class="bars green"></ul></section>
+      <section class="panel chart full"><h2>Sales by product category</h2><ul id="categoryChart" class="bars gold"></ul></section>
+      <section class="panel chart full"><h2>Product visibility vs. sales</h2><p class="chart-note">One point per product category. Select a point to see its values.</p><div id="scatter"></div><p id="pointInfo" class="chart-note" aria-live="polite"></p></section>
+    </div>
+    <p id="empty" class="panel empty" hidden>No records match these filters. Try changing a filter or selecting Reset.</p>
+  </section>
+</main>
+<footer class="wrap">Sanjana Maity · Web version of the Power BI capstone · <a href="https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset">Dataset on Kaggle ↗</a></footer>
+</body>
+</html>
