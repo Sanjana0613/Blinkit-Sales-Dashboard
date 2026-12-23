@@ -152,7 +152,7 @@ function render(rows) {
 }
 
 async function start() {
-  const response = await fetch("sales.json");
+  const response = await fetch("sales.json?v=powerbi");
   if (!response.ok) throw new Error("Dataset unavailable");
   const rows = await response.json();
   filters.forEach((group, index) => {
