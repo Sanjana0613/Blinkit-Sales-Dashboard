@@ -5,7 +5,7 @@ const compact = new Intl.NumberFormat("en-US", {notation: "compact", maximumFrac
 const byId = id => document.getElementById(id);
 const filters = ["location", "size", "category"].map(byId);
 const reset = byId("reset");
-const chartList = [["locationChart", 0], ["sizeChart", 1], ["storeChart", 3], ["categoryChart", 2]];
+
 
 function aggregate(rows, dimension) {
   const groups = new Map();
@@ -17,6 +17,57 @@ function aggregate(rows, dimension) {
     groups.set(key, totals);
   }
   return [...groups].sort((a,b) => b[1].sales - a[1].sales);
+}
+
+const originalColors = ["#17269a", "#2c76cd", "#168eee", "#f7cd57"];
+
+function renderPie(element, groups, donut) {
+  const colors = donut ? originalColors : ["#168eee", "#17269a", "#f7cd57"];
+  const total = groups.reduce((sum, [, value]) => sum + value.sales, 0);
+  let end = 0;
+  const view = document.createElement("div");
+  view.className = "pie-view";
+  const pie = document.createElement("div");
+  pie.className = donut ? "pie donut" : "pie";
+  pie.setAttribute("aria-hidden", "true");
+  pie.style.background = "conic-gradient(" + groups.map(([, value], index) => {
+    const start = end;
+    end += value.sales / total * 100;
+    return colors[index] + " " + start + "% " + end + "%";
+  }).join(", ") + ")";
+  const legend = document.createElement("ul");
+  legend.className = "legend";
+  for (const [index, [label, value]] of groups.entries()) {
+    const item = document.createElement("li");
+    const swatch = document.createElement("i");
+    swatch.style.background = colors[index];
+    const name = document.createElement("span");
+    name.textContent = label;
+    const detail = document.createElement("small");
+    detail.textContent = compact.format(value.sales) + " (" + (value.sales / total * 100).toFixed(1) + "%)";
+    item.append(swatch, name, detail);
+    legend.append(item);
+  }
+  view.append(pie, legend);
+  element.replaceChildren(view);
+}
+
+function renderColumns(element, groups) {
+  const columns = document.createElement("ul");
+  columns.className = "columns";
+  for (const [label, value] of groups) {
+    const item = document.createElement("li");
+    const number = document.createElement("strong");
+    number.textContent = compact.format(value.sales);
+    const bar = document.createElement("i");
+    bar.setAttribute("aria-hidden", "true");
+    bar.style.height = (value.sales / groups[0][1].sales * 105) + "px";
+    const name = document.createElement("span");
+    name.textContent = label.replace("Supermarket Type", "Supermarket ");
+    item.append(number, bar, name);
+    columns.append(item);
+  }
+  element.replaceChildren(columns);
 }
 
 function renderBars(element, groups) {
@@ -59,6 +110,9 @@ function renderScatter(groups) {
   for (const [name, value] of groups) {
     const dot = document.createElement("button");
     dot.type = "button";
+    const size = 9 + Math.sqrt(value.sales / maxSales) * 14;
+    dot.style.width = size + "px";
+    dot.style.height = size + "px";
     dot.className = "dot";
     dot.style.left = (value.visibility / maxVisibility * 100) + "%";
     dot.style.bottom = (value.sales / maxSales * 100) + "%";
@@ -75,37 +129,48 @@ function renderScatter(groups) {
 }
 
 function render(rows) {
-  const active = filters.map(select => select.value);
-  const filtered = rows.filter(row => active.every((value, i) => !value || value === row[i]));
+  const active = filters.map(group => new Set([...group.querySelectorAll("input:checked")].map(input => input.value)));
+  const filtered = rows.filter(row => active.every((values, i) => !values.size || values.has(row[i])));
   const total = filtered.reduce((sum, row) => sum + row[4], 0);
   const ratings = filtered.filter(row => row[5] !== null);
-  byId("total").textContent = compact.format(total);
+  byId("total").textContent = total >= 1e6 ? decimal.format(total / 1e6) + "M" : compact.format(total);
   byId("total").title = decimal.format(total);
   byId("average").textContent = filtered.length ? decimal.format(total / filtered.length) : "—";
   byId("count").textContent = number.format(filtered.length);
   byId("rating").textContent = ratings.length ? decimal.format(ratings.reduce((sum, row) => sum + row[5], 0) / ratings.length) : "—";
   byId("selection").textContent = number.format(filtered.length) + " of " + number.format(rows.length) + " records";
-  reset.disabled = active.every(value => !value);
+  reset.disabled = active.every(values => !values.size);
   byId("charts").hidden = filtered.length === 0;
   byId("empty").hidden = filtered.length > 0;
   if (!filtered.length) return;
-  for (const [id, dimension] of chartList) renderBars(byId(id), aggregate(filtered, dimension));
-  renderScatter(aggregate(filtered, 2));
+  renderPie(byId("locationChart"), aggregate(filtered, 0), true);
+  renderPie(byId("sizeChart"), aggregate(filtered, 1), false);
+  renderColumns(byId("storeChart"), aggregate(filtered, 3));
+  const categories = aggregate(filtered, 2);
+  renderBars(byId("categoryChart"), categories);
+  renderScatter(categories);
 }
 
 async function start() {
   const response = await fetch("sales.json");
   if (!response.ok) throw new Error("Dataset unavailable");
   const rows = await response.json();
-  filters.forEach((select, index) => {
+  filters.forEach((group, index) => {
     const values = [...new Set(rows.map(row => row[index]))].sort((a,b) => a.localeCompare(b));
-    select.append(...values.map(value => new Option(value, value)));
-    select.addEventListener("change", () => render(rows));
+    group.append(...values.map(value => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = value;
+      label.append(input, document.createTextNode(value));
+      return label;
+    }));
+    group.addEventListener("change", () => render(rows));
   });
   reset.addEventListener("click", () => {
-    filters.forEach(select => { select.value = ""; });
+    filters.forEach(group => group.querySelectorAll("input:checked").forEach(input => { input.checked = false; }));
     render(rows);
-    filters[0].focus();
+    filters[0].querySelector("input").focus();
   });
   render(rows);
 }

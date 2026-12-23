@@ -6,7 +6,7 @@ An interactive Power BI dashboard for exploring how grocery sales vary by produc
 
 [Open the live Blinkit dashboard](https://sanjana0613.github.io/Blinkit-Sales-Dashboard/) to explore sales by outlet location, size, and item type in your browser.
 
-The web version calculates KPIs directly from the source workbook. Its overall average rating is 3.97. The original Power BI report shows 3.92.
+The web dashboard uses the cleaned Blinkit Dataset table from the original Power BI report. Its KPI calculations follow the report’s DAX measures.
 
 
 ## Repository Structure

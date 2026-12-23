@@ -11,18 +11,16 @@
 <body>
 <header class="hero">
   <div class="wrap">
-    <div class="topline"><span class="brand"><span aria-hidden="true"></span>Blinkit sales</span><a href="https://github.com/Sanjana0613/Blinkit-Sales-Dashboard">Power BI project ↗</a></div>
-    <h1>Blinkit Sales Analysis &amp;<br class="wide"> Performance Dashboard</h1>
-    <p>Explore grocery sales across products and outlets.</p>
+    <img src="blinkit-banner.png" alt="Blinkit">
+    <h1>Blinkit Sales Analysis &amp; Performance Dashboard</h1>
   </div>
 </header>
 <main class="wrap layout">
   <aside class="panel filters" aria-label="Dashboard filters">
-    <div class="filter-heading"><h2>Filters</h2><button type="button" id="reset" disabled>Reset</button></div>
-    <label for="location">Outlet location</label><select id="location"><option value="">All locations</option></select>
-    <label for="size">Outlet size</label><select id="size"><option value="">All sizes</option></select>
-    <label for="category">Item type</label><select id="category"><option value="">All item types</option></select>
-    <p id="selection" role="status">Loading data…</p>
+    <fieldset><legend>Filter by Location</legend><div class="choices" id="location"></div></fieldset>
+    <fieldset><legend>Filter by Outlet Size</legend><div class="choices" id="size"></div></fieldset>
+    <fieldset><legend>Filter by Item Type</legend><div class="choices" id="category"></div></fieldset>
+    <div class="filter-footer"><p id="selection" role="status">Loading data…</p><button type="button" id="reset" disabled>Reset</button></div>
   </aside>
   <section class="results" aria-label="Sales results">
     <div class="kpis" aria-live="polite">
@@ -32,15 +30,15 @@
       <div><span>Average rating</span><strong id="rating">—</strong></div>
     </div>
     <div id="charts" class="charts" hidden>
-      <section class="panel chart"><h2>Sales by outlet location</h2><ul id="locationChart" class="bars green"></ul></section>
-      <section class="panel chart"><h2>Sales by outlet size</h2><ul id="sizeChart" class="bars gold"></ul></section>
-      <section class="panel chart full"><h2>Sales by store type</h2><ul id="storeChart" class="bars green"></ul></section>
-      <section class="panel chart full"><h2>Sales by product category</h2><ul id="categoryChart" class="bars gold"></ul></section>
-      <section class="panel chart full"><h2>Product visibility vs. sales</h2><p class="chart-note">One point per product category. Select a point to see its values.</p><div id="scatter"></div><p id="pointInfo" class="chart-note" aria-live="polite"></p></section>
+      <section class="panel chart"><h2>Sales by Outlet Location</h2><div id="locationChart"></div></section>
+      <section class="panel chart"><h2>Sales by Store Type</h2><div id="storeChart"></div></section>
+      <section class="panel chart"><h2>Sales by Store Size</h2><div id="sizeChart"></div></section>
+      <section class="panel chart wide-chart"><h2>Sales by Product Category</h2><ul id="categoryChart" class="bars"></ul></section>
+      <section class="panel chart wide-chart"><h2>Product Visibility vs. Sales</h2><div id="scatter"></div><p id="pointInfo" class="chart-note" aria-live="polite"></p></section>
     </div>
     <p id="empty" class="panel empty" hidden>No records match these filters. Try changing a filter or selecting Reset.</p>
   </section>
 </main>
-<footer class="wrap">Sanjana Maity · Web version of the Power BI capstone · <a href="https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset">Dataset on Kaggle ↗</a></footer>
+<footer class="wrap">Sanjana Maity · <a href="https://github.com/Sanjana0613/Blinkit-Sales-Dashboard">Original Power BI project ↗</a> · <a href="https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset">Dataset on Kaggle ↗</a></footer>
 </body>
 </html>
