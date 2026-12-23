@@ -1,9 +1,4 @@
-# Data
+# Blinkit data
 
-This folder is for the dataset used in the Blinkit Sales Analysis & Performance Dashboard.
-
-## Source
-
-- **Dataset:** [Blinkit Grocery Dataset on Kaggle](https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset)
-
-> Upload the raw CSV or Excel dataset file here so viewers can inspect the source data directly.
+- [Original Kaggle CSV](BlinkIT-Grocery-Data.csv) contains all 8,523 source records as downloaded from the [Blinkit Grocery Dataset on Kaggle](https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset). Kaggle lists the dataset as CC0 (public domain).
+- [Cleaned dashboard data](../web-dashboard/sales.json) comes from the cleaned table in the Power BI project and contains the fields used by the live dashboard. In order, each row contains outlet location type, outlet size, item type, outlet type, sales, rating, and item visibility.

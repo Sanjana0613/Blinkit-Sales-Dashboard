@@ -13,8 +13,9 @@ The web dashboard uses the cleaned Blinkit Dataset table from the original Power
 
 ```text
 Blinkit-Sales-Dashboard/
-├── Data/              # Source dataset (Kaggle Blinkit Grocery Dataset)
+├── Data/              # Original Kaggle CSV and data notes
 ├── PowerBI File/      # Interactive Power BI report (.pbix)
+├── web-dashboard/     # Browser dashboard and cleaned data
 └── README.md
 ```
 
@@ -43,4 +44,4 @@ Blinkit-Sales-Dashboard/
 
 ## Dataset
 
-The project uses the [Blinkit Grocery Dataset on Kaggle](https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset). The figures above describe that dataset.
+The project uses the [Blinkit Grocery Dataset on Kaggle](https://www.kaggle.com/datasets/arunkumaroraon/blinkit-grocery-dataset). The [Data folder](Data/) includes the original CSV and a link to the cleaned data used by the web dashboard.
